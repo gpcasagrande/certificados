@@ -92,11 +92,3 @@ export class IndexedDbRepository implements ProjectRepository {
     await (await this.db).delete("assets", id);
   }
 }
-
-let instance: IndexedDbRepository | null = null;
-
-export function getRepository(): ProjectRepository {
-  if (typeof indexedDB === "undefined") throw new Error("IndexedDB indisponível neste ambiente");
-  instance ??= new IndexedDbRepository();
-  return instance;
-}

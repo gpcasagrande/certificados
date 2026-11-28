@@ -1,10 +1,16 @@
-import { writeFile } from "node:fs/promises";
+import { rm, writeFile } from "node:fs/promises";
+import { Pool } from "pg";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { FIXTURE_DIR, makeFixtures } from "../fixtures/make-fixtures";
 
 /** Gera planilhas/PDFs e, com o navegador, artes PNG e JPG. */
 export default async function globalSetup() {
+  // Banco e armazenamento limpos a cada execução.
+  const pool = new Pool({ connectionString: process.env.E2E_DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/cert_e2e" });
+  await pool.query("DROP SCHEMA IF EXISTS certificados CASCADE");
+  await pool.end();
+  await rm(path.resolve("test-results/e2e-storage"), { recursive: true, force: true });
   await makeFixtures();
   const browser = await chromium.launch();
   const page = await browser.newPage();

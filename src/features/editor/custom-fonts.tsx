@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useConfirm } from "@/components/ui/confirm";
 import { Dialog, DialogBody, DialogContent, DialogFooter } from "@/components/ui/dialog";
 import { readFontInfo, type FontInfo } from "@/lib/import/font";
-import { getRepository } from "@/lib/persistence/indexeddb";
+import { getRepository } from "@/lib/persistence";
 import { storeAsset } from "@/lib/persistence/project-ops";
 import { customFontFile } from "@/lib/render/fonts";
 import { ensureFonts } from "@/lib/runtime/fonts";

@@ -10,7 +10,7 @@ import { Input, Label, Select } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/misc";
 import { pageFromPreset } from "@/lib/model/defaults";
 import type { PageSize } from "@/lib/model/types";
-import { getRepository } from "@/lib/persistence/indexeddb";
+import { getRepository } from "@/lib/persistence";
 import { createNewProject } from "@/lib/persistence/project-ops";
 import { ptToMm } from "@/lib/utils/units";
 import { ArtworkDropzone, type PickedArtwork } from "./artwork-dropzone";

@@ -195,6 +195,14 @@ export interface ProjectSummary {
   status: ProjectStatus;
   participantCount: number;
   thumbnailAssetId: ID | null;
+  /** Quem criou e quem alterou por último (projetos da equipe). */
+  createdByName?: string | null;
+  updatedByName?: string | null;
+  /** Só na Lixeira. */
+  deletedAt?: number | null;
+  deletedByName?: string | null;
+  /** Projeto que existe só neste navegador (ainda não enviado para a equipe). */
+  localOnly?: boolean;
 }
 
 /** Cópia do layout do projeto (modelos e configurações), sem os participantes. */

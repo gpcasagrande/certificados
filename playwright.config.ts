@@ -1,3 +1,4 @@
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = Number(process.env.E2E_PORT ?? 3199);
@@ -29,6 +30,8 @@ export default defineConfig({
       ADMIN_PASSWORD: "senha-e2e",
       AUTH_SECRET: "e2e-secret-com-pelo-menos-trinta-e-dois-caracteres",
       MOURA_ONE_SSO_SECRET: "e2e-segredo-sso-do-moura-one-com-32-caracteres",
+      DATABASE_URL: process.env.E2E_DATABASE_URL ?? "postgres://postgres:postgres@localhost:5432/cert_e2e",
+      STORAGE_DIR: path.resolve("test-results/e2e-storage"),
     },
   },
 });

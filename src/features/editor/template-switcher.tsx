@@ -22,7 +22,7 @@ import { PageSizePicker } from "@/features/projects/page-size-picker";
 import { useActiveTemplate, useWorkspace } from "@/features/workspace/store";
 import { createTemplate } from "@/lib/model/defaults";
 import type { ID, PageSize } from "@/lib/model/types";
-import { getRepository } from "@/lib/persistence/indexeddb";
+import { getRepository } from "@/lib/persistence";
 import { backgroundFromArtwork, pageForArtwork, storeAsset } from "@/lib/persistence/project-ops";
 
 /** Troca o modelo ativo e mantém um participante desse modelo na pré-visualização do editor. */
