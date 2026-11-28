@@ -27,9 +27,11 @@
   --muted: #6b7280;
   --border: #e4e7ec;
   --border-strong: #d0d5dd;
-  --primary: #2563eb;
-  --primary-hover: #1d4ed8;
-  --primary-soft: #eff4ff;
+  /* Cores da marca Moura (as mesmas do Moura One). */
+  --primary: #152c6b;
+  --primary-hover: #0e1b3d;
+  --primary-soft: #edf1fa;
+  --accent: #00c2b8;
   --danger: #dc2626;
   --danger-soft: #fef2f2;
   --warning: #d97706;
@@ -50,6 +52,7 @@
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
+  --color-accent: var(--accent);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
   --color-warning: var(--warning);

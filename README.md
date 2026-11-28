@@ -1,4 +1,4 @@
-# Estúdio de Certificados
+# Moura Certificados
 
 Ferramenta interna para transformar uma arte de certificado pronta (PDF, PNG, JPG, WEBP ou SVG) em centenas ou milhares de certificados personalizados a partir de uma planilha.
 
@@ -91,7 +91,7 @@ Ao acessar a URL, qualquer página ou API sem sessão válida redireciona para `
 
 ## Entrada pelo Moura One (login automático)
 
-O Estúdio de Certificados é um "satélite" do Moura One, como o RSVP e o Protocolo:
+O Moura Certificados é um "satélite" do Moura One, como o RSVP e o Protocolo:
 
 1. No Moura One, administradores e gestores veem **Certificados ↗** no menu.
 2. Ao clicar, o Moura One gera um passe assinado de 5 minutos (`target: "certificados"`, `purpose: "sso"`, `jti` de uso único) e abre `/api/auth/sso?token=…` aqui.

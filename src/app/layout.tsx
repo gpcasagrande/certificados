@@ -3,7 +3,7 @@ import { Toaster } from "sonner";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Estúdio de Certificados",
+  title: "Moura Certificados",
   description: "Ferramenta interna para criação e geração de certificados em massa",
   robots: { index: false, follow: false },
 };
