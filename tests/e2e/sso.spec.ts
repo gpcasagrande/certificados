@@ -40,3 +40,9 @@ test.describe("entrada pelo Moura One", () => {
     await expect(page).toHaveURL(/\/login/);
   });
 });
+
+test("entrada pelo Moura One redireciona com endereço relativo (funciona atrás do proxy)", async ({ request }) => {
+  const res = await request.get("/api/auth/sso?token=invalido", { maxRedirects: 0 });
+  expect(res.status()).toBe(303);
+  expect(res.headers()["location"]).toBe("/login?erro=sso-invalido");
+});
