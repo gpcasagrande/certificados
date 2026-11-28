@@ -18,12 +18,20 @@ function safeNext(next: string | null): string {
   }
 }
 
+const SSO_ERRORS: Record<string, string> = {
+  "sso-expirado": "O acesso pelo Moura One expirou. Clique de novo em Certificados no Moura One.",
+  "sso-reutilizado": "Este link de acesso já foi usado. Clique de novo em Certificados no Moura One.",
+  "sso-papel": "Seu perfil no Moura One não tem acesso aos Certificados. Fale com um administrador.",
+  "sso-invalido": "Não foi possível validar o acesso vindo do Moura One. Clique de novo em Certificados no Moura One.",
+  "sso-nao-configurado": "A entrada pelo Moura One ainda não está configurada neste servidor.",
+};
+
 export function LoginForm() {
   const router = useRouter();
   const params = useSearchParams();
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(() => SSO_ERRORS[params.get("erro") ?? ""] ?? null);
   const [loading, setLoading] = useState(false);
 
   async function submit(e: React.FormEvent) {
@@ -87,6 +95,9 @@ export function LoginForm() {
         {loading ? <Spinner /> : null}
         Entrar
       </Button>
+      <p className="text-center text-xs text-muted">
+        Faz parte da equipe? Entre pelo <strong className="font-medium text-foreground">Moura One</strong>, no menu <strong className="font-medium text-foreground">Certificados</strong>, sem precisar de senha.
+      </p>
     </form>
   );
 }

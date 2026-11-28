@@ -28,6 +28,10 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Requisição inválida" }, { status: 400 });
   }
 
+  if (!process.env.ADMIN_PASSWORD) {
+    return NextResponse.json({ error: "A entrada por senha está desativada. Abra pelo botão Certificados no Moura One." }, { status: 403 });
+  }
+
   let ok = false;
   try {
     ok = password.length > 0 && password.length <= 512 && checkPassword(password);

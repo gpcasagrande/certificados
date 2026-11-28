@@ -28,6 +28,7 @@ export default defineConfig({
     env: {
       ADMIN_PASSWORD: "senha-e2e",
       AUTH_SECRET: "e2e-secret-com-pelo-menos-trinta-e-dois-caracteres",
+      MOURA_ONE_SSO_SECRET: "e2e-segredo-sso-do-moura-one-com-32-caracteres",
     },
   },
 });
