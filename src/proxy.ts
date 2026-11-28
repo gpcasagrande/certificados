@@ -21,5 +21,5 @@ export async function proxy(req: NextRequest) {
 
 export const config = {
   // Tudo, exceto arquivos estáticos públicos (Next, fontes OFL e worker do pdf.js).
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|fonts/|pdfjs/).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|fonts/|pdfjs/).*)"],
 };

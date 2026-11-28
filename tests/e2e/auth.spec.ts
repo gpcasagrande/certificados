@@ -48,3 +48,8 @@ test.describe("acesso", () => {
     await expect(page).toHaveURL(/\/login/);
   });
 });
+
+test("ícone da aba é público (aparece também na tela de acesso)", async ({ request }) => {
+  const res = await request.get("/icon.svg", { maxRedirects: 0 });
+  expect(res.status()).toBe(200);
+});
