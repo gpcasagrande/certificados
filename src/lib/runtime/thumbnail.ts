@@ -1,7 +1,7 @@
 "use client";
 
 import type { Project } from "@/lib/model/types";
-import { getRepository } from "@/lib/persistence/indexeddb";
+import { getRepository } from "@/lib/persistence";
 import { drawCertificate, type Drawable } from "@/lib/render/canvas";
 import { fontFilesForTemplates, resolveCertificate } from "@/lib/render/resolve";
 import { getBackgroundDrawable, getImageBitmap } from "./assets";

@@ -12,6 +12,7 @@ import {
   Redo2,
   Table2,
   Undo2,
+  WifiOff,
   ZoomIn,
   ZoomOut,
 } from "lucide-react";
@@ -40,6 +41,8 @@ function SaveIndicator() {
     dirty: { icon: <CloudUpload className="size-3.5" />, label: "Alterações pendentes", cls: "text-muted" },
     saving: { icon: <Spinner className="size-3" />, label: "Salvando…", cls: "text-muted" },
     error: { icon: <AlertCircle className="size-3.5" />, label: "Erro ao salvar", cls: "text-danger" },
+    offline: { icon: <WifiOff className="size-3.5" />, label: "Sem conexão — tentando de novo", cls: "text-warning" },
+    conflict: { icon: <AlertCircle className="size-3.5" />, label: "Outra pessoa alterou o projeto", cls: "text-warning" },
   }[state];
   return (
     <span className={cn("hidden items-center gap-1 text-xs md:inline-flex", map.cls)} data-testid="save-state" data-state={state}>

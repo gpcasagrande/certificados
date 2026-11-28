@@ -1,7 +1,7 @@
 "use client";
 
 import type { Background, ID } from "@/lib/model/types";
-import { getRepository } from "@/lib/persistence/indexeddb";
+import { getRepository } from "@/lib/persistence";
 import { forgetPdf, openPdf, renderPdfPage } from "@/lib/render/pdfjs";
 import type { Drawable } from "@/lib/render/canvas";
 

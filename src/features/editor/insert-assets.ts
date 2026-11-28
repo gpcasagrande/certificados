@@ -1,7 +1,7 @@
 "use client";
 
 import { prepareArtwork } from "@/lib/import/background";
-import { getRepository } from "@/lib/persistence/indexeddb";
+import { getRepository } from "@/lib/persistence";
 import { storeAsset } from "@/lib/persistence/project-ops";
 import { useWorkspace } from "@/features/workspace/store";
 import { toast } from "sonner";

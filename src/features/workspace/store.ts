@@ -25,7 +25,13 @@ import { templateAssignments } from "@/lib/participants/templates";
 import { newId } from "@/lib/utils/id";
 import { slugify, uniqueKey } from "@/lib/variables";
 
-export type SaveState = "saved" | "dirty" | "saving" | "error";
+export type SaveState = "saved" | "dirty" | "saving" | "error" | "offline" | "conflict";
+
+/** Outra pessoa salvou o projeto depois que ele foi aberto aqui. */
+export interface SaveConflict {
+  updatedByName: string | null;
+  updatedAt: number;
+}
 export type WorkspaceTab = "editor" | "participants" | "preview" | "export";
 
 const OVERRIDABLE: (keyof ElementOverride)[] = [
@@ -56,6 +62,7 @@ interface UiState {
   /** Quando ativo, alterações no canvas viram exceções do participante ativo. */
   individualMode: boolean;
   saveState: SaveState;
+  conflict: SaveConflict | null;
   clipboard: Element[];
   selectedRowIds: Set<ID>;
   /** Linhas visíveis na tabela (após busca/filtro), usadas por "exportar filtrados". */
@@ -132,6 +139,7 @@ const initialUi: UiState = {
   activeParticipantId: null,
   individualMode: false,
   saveState: "saved",
+  conflict: null,
   clipboard: [],
   selectedRowIds: new Set(),
   filteredRowIds: null,

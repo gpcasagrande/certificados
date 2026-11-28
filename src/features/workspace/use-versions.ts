@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { getRepository } from "@/lib/persistence/indexeddb";
+import { getRepository } from "@/lib/persistence";
 import { saveVersion, snapshotKey, snapshotOf } from "@/lib/persistence/versions";
 import { useWorkspace } from "./store";
 

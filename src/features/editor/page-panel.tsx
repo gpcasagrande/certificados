@@ -12,7 +12,7 @@ import { ArtworkDropzone, type PickedArtwork } from "@/features/projects/artwork
 import { PageSizePicker } from "@/features/projects/page-size-picker";
 import { useWorkspace } from "@/features/workspace/store";
 import type { PageSize, Template } from "@/lib/model/types";
-import { getRepository } from "@/lib/persistence/indexeddb";
+import { getRepository } from "@/lib/persistence";
 import { backgroundFromArtwork, pageForArtwork, storeAsset } from "@/lib/persistence/project-ops";
 import { mmToPt, ptToMm, round } from "@/lib/utils/units";
 import { Row, Section } from "./panel-ui";

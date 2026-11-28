@@ -10,7 +10,7 @@ import { Input } from "@/components/ui/input";
 import { Badge, Spinner, Tip } from "@/components/ui/misc";
 import { usePrompt } from "@/components/ui/prompt";
 import type { ProjectVersion } from "@/lib/model/types";
-import { getRepository } from "@/lib/persistence/indexeddb";
+import { getRepository } from "@/lib/persistence";
 import { restoreVersion, saveVersion } from "@/lib/persistence/versions";
 import { renderThumbnail } from "@/lib/runtime/thumbnail";
 import { relativeTime } from "@/lib/utils/format";
