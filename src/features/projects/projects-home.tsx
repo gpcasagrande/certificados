@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  ArrowLeft,
   CloudUpload,
   Copy,
   Download,
@@ -20,6 +21,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Logo } from "@/components/logo";
+import { MOURA_ONE_URL } from "@/lib/brand";
 import { CurrentUser } from "@/components/current-user";
 import { LogoutButton } from "@/components/logout-button";
 import { Button } from "@/components/ui/button";
@@ -204,7 +206,17 @@ export function ProjectsHome() {
       <header className="sticky top-0 z-20 border-b border-border bg-surface/85 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-3 px-4 sm:px-6">
           <Logo className="size-7" />
-          <span className="text-[15px] font-semibold tracking-tight">Estúdio de Certificados</span>
+          <span className="text-[15px] font-semibold tracking-tight">
+            Moura <span className="font-normal">Certificados</span>
+          </span>
+          <span aria-hidden className="hidden h-4 w-px bg-border-strong sm:block" />
+          <a
+            href={MOURA_ONE_URL}
+            className="hidden items-center gap-1 rounded-md px-1.5 py-1 text-[13px] text-muted transition-colors hover:bg-surface-2 hover:text-primary sm:inline-flex"
+            data-testid="back-to-moura-one"
+          >
+            <ArrowLeft className="size-3.5" /> Moura One
+          </a>
           <div className="ml-auto flex items-center gap-1">
             <Button variant="ghost" size="sm" onClick={() => setTrashOpen(true)} data-testid="open-trash">
               <Trash2 /> <span className="hidden sm:inline">Lixeira</span>

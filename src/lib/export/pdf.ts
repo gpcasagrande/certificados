@@ -69,8 +69,8 @@ export class PdfComposer {
   async createDocument(title?: string): Promise<PDFDocument> {
     const doc = await PDFDocument.create();
     doc.registerFontkit(fontkit);
-    doc.setProducer("Estúdio de Certificados");
-    doc.setCreator("Estúdio de Certificados");
+    doc.setProducer("Moura Certificados");
+    doc.setCreator("Moura Certificados");
     if (title) doc.setTitle(title);
     this.caches.set(doc, { fonts: new Map(), images: new Map(), pages: new Map() });
     return doc;
