@@ -18,6 +18,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Logo } from "@/components/logo";
+import { CurrentUser } from "@/components/current-user";
 import { LogoutButton } from "@/components/logout-button";
 import { Button } from "@/components/ui/button";
 import { useConfirm } from "@/components/ui/confirm";
@@ -161,6 +162,7 @@ export function ProjectsHome() {
               <Upload /> Restaurar backup
             </Button>
             <input ref={backupInput} type="file" hidden accept=".certproj,application/zip" onChange={(e) => { onRestore(e.target.files?.[0]); e.target.value = ""; }} />
+            <CurrentUser />
             <LogoutButton />
           </div>
         </div>

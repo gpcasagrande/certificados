@@ -74,7 +74,21 @@ Os testes E2E sobem `next start` com uma senha própria e cobrem: acesso sem aut
 2. Em **Settings → Environment Variables**, defina para *Production* (e *Preview*, se usar):
    - `ADMIN_PASSWORD` — senha única de acesso (validada só no servidor, nunca enviada ao navegador).
    - `AUTH_SECRET` — segredo com **32+ caracteres** para assinar a sessão (`openssl rand -base64 48`). Trocar este valor encerra todas as sessões.
+   - `MOURA_ONE_SSO_SECRET` — segredo da entrada pelo Moura One (32+ caracteres). Deve ser **idêntico** ao `CERTIFICADOS_JWT_SECRET` do `moura-eventos` no Railway.
 3. Faça o deploy. Ao acessar a URL, qualquer página ou API sem sessão válida redireciona para `/login` (APIs respondem 401).
+
+## Entrada pelo Moura One (login automático)
+
+O Estúdio de Certificados é um "satélite" do Moura One, como o RSVP e o Protocolo:
+
+1. No Moura One, administradores e gestores veem **Certificados ↗** no menu.
+2. Ao clicar, o Moura One gera um passe assinado de 5 minutos (`target: "certificados"`, `purpose: "sso"`, `jti` de uso único) e abre `/api/auth/sso?token=…` aqui.
+3. Este app confere assinatura (HS256 com `MOURA_ONE_SSO_SECRET`), destino, finalidade, validade, papel (`admin` ou `gestor`) e se o passe ainda não foi usado; então cria a sessão com o nome e o e-mail da pessoa e abre a lista de projetos.
+4. Se algo falhar, a pessoa cai na tela de acesso com uma mensagem clara (passe vencido, já usado, perfil sem acesso…).
+
+No Moura One (`moura-eventos`), configure `CERTIFICADOS_API_URL` (endereço de produção deste app) e `CERTIFICADOS_JWT_SECRET` (mesmo valor de `MOURA_ONE_SSO_SECRET`). A senha única (`ADMIN_PASSWORD`) continua como entrada de emergência; remova a variável para desativá-la.
+
+O controle de passes já usados fica na memória de cada instância: um passe só vale 5 minutos, então a janela de reaproveitamento é curta mesmo entre instâncias diferentes.
 
 Detalhes de segurança:
 
@@ -85,6 +99,6 @@ Detalhes de segurança:
 
 ## Limitações conhecidas e próximos passos
 
-- Projetos são locais ao navegador (use o backup `.certproj`); sincronização via Supabase é o próximo passo natural.
+- Projetos são locais ao navegador de cada pessoa (use o backup `.certproj`); guardar os projetos num banco compartilhado pela equipe é o próximo passo da integração com o Moura One.
 - Fontes personalizadas aceitam TTF e OTF (WOFF/WOFF2 não).
 - Planilhas `.xls` (formato antigo) não são lidas: salve como `.xlsx` ou `.csv`.
